@@ -13,7 +13,7 @@ class _QuizScreenState extends State<QuizScreen> {
   int _correctCount = 8;
   final int _totalQuestions = 10;
 
-  final List> _options = [
+  final _options = [
     {'key': 'A.', 'text': 'A programming language'},
     {'key': 'B', 'text': 'A UI toolkit developed by Google'},
     {'key': 'C.', 'text': 'A database management system'},
