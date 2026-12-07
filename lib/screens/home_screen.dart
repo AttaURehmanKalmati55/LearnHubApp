@@ -11,7 +11,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
 
-  static const List> subjects = [
+  static const subjects = [
     {'name': 'Java', 'icon': Icons.coffee, 'level': 'Core & OOP'},
     {'name': 'MySQL', 'icon': Icons.storage, 'level': 'Database & SQL'},
     {'name': 'Flutter', 'icon': Icons.flutter_dash, 'level': 'Mobile UI & Dart'},
