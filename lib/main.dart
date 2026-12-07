@@ -6,6 +6,16 @@ import 'screens/quiz_screen.dart';
 import 'screens/certificate_screen.dart';
 import 'screens/profile_screen.dart';
 
+class AppSession {
+  static String userName = '';
+  static String userEmail = '';
+  static String selectedSubject = 'Flutter';
+  static int lastScorePercent = 0;
+  static int lastCorrectCount = 0;
+  static int lastTotalQuestions = 10;
+  static int completedQuizzes = 0;
+}
+
 void main() {
   runApp(const LearnHubApp());
 }
@@ -16,7 +26,6 @@ class LearnHubApp extends StatelessWidget {
   static const Color navyDark = Color(0xFF140E3A);
   static const Color yellowAccent = Color(0xFFF6C828);
   static const Color surfaceWhite = Color(0xFFFFFFFF);
-  static const Color softGray = Color(0xFFF4F5F9);
 
   @override
   Widget build(BuildContext context) {
@@ -46,4 +55,3 @@ class LearnHubApp extends StatelessWidget {
     );
   }
 }
-
