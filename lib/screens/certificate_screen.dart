@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../main.dart';
 
 class CertificateScreen extends StatelessWidget {
   const CertificateScreen({super.key});
@@ -7,6 +8,13 @@ class CertificateScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     const navy = Color(0xFF140E3A);
     const gold = Color(0xFFF5C629);
+
+    final String name =
+        AppSession.userName.isEmpty ? 'Learner' : AppSession.userName;
+    final String subject = AppSession.selectedSubject;
+    final int score = AppSession.lastScorePercent;
+    final int correct = AppSession.lastCorrectCount;
+    final int total = AppSession.lastTotalQuestions;
 
     return Scaffold(
       backgroundColor: navy,
@@ -67,10 +75,10 @@ class CertificateScreen extends StatelessWidget {
                       style: TextStyle(color: Colors.white70, fontSize: 14),
                     ),
                     const SizedBox(height: 10),
-                    const Text(
-                      'Maqsood Ahmed',
+                    Text(
+                      name,
                       textAlign: TextAlign.center,
-                      style: TextStyle(
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 28,
                         fontWeight: FontWeight.w800,
@@ -78,7 +86,7 @@ class CertificateScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 10),
                     const Text(
-                      'has successfully completed\nthe course',
+                      'has completed the assessment for',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         color: Colors.white70,
@@ -87,20 +95,20 @@ class CertificateScreen extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 14),
-                    const Text(
-                      'Flutter Development',
+                    Text(
+                      subject,
                       textAlign: TextAlign.center,
-                      style: TextStyle(
+                      style: const TextStyle(
                         color: gold,
                         fontSize: 24,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     const SizedBox(height: 10),
-                    const Text(
-                      'Completed on : 15 Oct 2024 • Score: 80%',
+                    Text(
+                      'Score: $score% ($correct/$total)',
                       textAlign: TextAlign.center,
-                      style: TextStyle(color: Colors.white70, fontSize: 13),
+                      style: const TextStyle(color: Colors.white70, fontSize: 14),
                     ),
                   ],
                 ),
@@ -135,4 +143,3 @@ class CertificateScreen extends StatelessWidget {
     );
   }
 }
-
