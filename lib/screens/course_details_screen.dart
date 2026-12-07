@@ -1,28 +1,145 @@
 import 'package:flutter/material.dart';
+import '../main.dart';
 
-class CourseDetailsScreen extends StatelessWidget {
+class CourseDetailsScreen extends StatefulWidget {
   const CourseDetailsScreen({super.key});
+
+  @override
+  State<CourseDetailsScreen> createState() => _CourseDetailsScreenState();
+}
+
+class _CourseDetailsScreenState extends State<CourseDetailsScreen> {
+  static const Map<String, Map<String, dynamic>> courseCatalog = {
+    'Java': {
+      'about':
+          'Master object-oriented programming, JVM architecture, collections, exception handling, and multithreading in Java.',
+      'points': [
+        'Classes, objects, inheritance & interfaces',
+        'Java Collections Framework & Generics',
+        'Exception handling & file I/O',
+        'Multithreading & JVM memory model',
+      ],
+    },
+    'MySQL': {
+      'about':
+          'Learn relational database design, SQL queries, joins, indexing, normalization, and transactions in MySQL.',
+      'points': [
+        'SELECT, INSERT, UPDATE, DELETE queries',
+        'INNER, LEFT & RIGHT JOIN operations',
+        'Primary keys, foreign keys & normalization',
+        'Indexes, views & stored procedures',
+      ],
+    },
+    'Flutter': {
+      'about':
+          'Build cross-platform mobile apps using Flutter and Dart with responsive widgets, navigation, and state management.',
+      'points': [
+        'Dart programming fundamentals',
+        'Stateless & Stateful widget trees',
+        'Responsive layouts & Material UI',
+        'Navigation, forms & local state',
+      ],
+    },
+    'C++': {
+      'about':
+          'Learn high-performance programming with pointers, memory management, OOP, templates, and the Standard Template Library.',
+      'points': [
+        'Pointers, references & dynamic memory',
+        'Classes, constructors & polymorphism',
+        'STL containers: vector, map & set',
+        'Function & class templates',
+      ],
+    },
+    'HTML': {
+      'about':
+          'Structure accessible and semantic web pages using modern HTML5 elements, forms, tables, and media tags.',
+      'points': [
+        'Semantic HTML5 tags & page structure',
+        'Forms, input types & validation attributes',
+        'Links, images, lists & tables',
+        'SEO & accessibility best practices',
+      ],
+    },
+    'CSS': {
+      'about':
+          'Style responsive websites using selectors, the box model, Flexbox, CSS Grid, transitions, and media queries.',
+      'points': [
+        'Selectors, specificity & cascade',
+        'Margin, padding, border & box-sizing',
+        'Flexbox & CSS Grid layouts',
+        'Responsive design with media queries',
+      ],
+    },
+    'JavaScript': {
+      'about':
+          'Build interactive web applications with modern ES6+ JavaScript, DOM manipulation, events, and asynchronous promises.',
+      'points': [
+        'Variables, scope, closures & functions',
+        'Arrays, objects & ES6 destructuring',
+        'DOM selection & event listeners',
+        'Promises, async/await & Fetch API',
+      ],
+    },
+    'Python': {
+      'about':
+          'Write clean, readable Python programs covering data structures, functions, modules, file handling, and OOP.',
+      'points': [
+        'Lists, tuples, sets & dictionaries',
+        'Functions, comprehensions & decorators',
+        'File handling & exception management',
+        'Object-oriented programming in Python',
+      ],
+    },
+    'Laravel': {
+      'about':
+          'Develop structured PHP web applications with Laravel routing, MVC controllers, Blade templates, and Eloquent ORM.',
+      'points': [
+        'Routing, middleware & controllers',
+        'Blade templating & form validation',
+        'Database migrations & Eloquent ORM',
+        'Authentication & REST API routes',
+      ],
+    },
+    'Node.js': {
+      'about':
+          'Build scalable backend services with Node.js event loop, modules, npm packages, file system APIs, and Express servers.',
+      'points': [
+        'Non-blocking I/O & event loop',
+        'CommonJS & ES module imports',
+        'HTTP servers & RESTful endpoints',
+        'Working with npm & environment configs',
+      ],
+    },
+    'Networking': {
+      'about':
+          'Understand computer networks, OSI and TCP/IP models, IP addressing, subnetting, DNS, HTTP, and routing basics.',
+      'points': [
+        'OSI 7-layer & TCP/IP protocol models',
+        'IPv4/IPv6 addressing & subnet masks',
+        'TCP vs UDP transport protocols',
+        'DNS, DHCP, HTTP/HTTPS & firewalls',
+      ],
+    },
+  };
 
   @override
   Widget build(BuildContext context) {
     const navy = Color(0xFF140E3A);
     const yellow = Color(0xFFF6C828);
 
-    const learningPoints = [
-      'Dart programming basics',
-      'Build responsive UI',
-      'State management with Provider',
-      'Firebase integration',
-    ];
+    final String subject = AppSession.selectedSubject;
+    final data = courseCatalog[subject] ?? courseCatalog['Flutter']!;
+    final String about = data['about'] as String;
+    final List<String> points = List<String>.from(data['points'] as List);
 
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: navy,
         foregroundColor: Colors.white,
-        title: const Text(
-          'Course Details',
-          style: TextStyle(fontWeight: FontWeight.bold),
+        title: Text(
+          '$subject Course',
+          style: const TextStyle(fontWeight: FontWeight.bold),
         ),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new, size: 20),
@@ -37,47 +154,61 @@ class CourseDetailsScreen extends StatelessWidget {
             Row(
               children: [
                 Container(
-                  width: 64,
-                  height: 64,
+                  width: 60,
+                  height: 60,
                   decoration: BoxDecoration(
                     color: const Color(0xFFF4F5F9),
                     borderRadius: BorderRadius.circular(14),
                   ),
-                  child: const Icon(
-                    Icons.flutter_dash,
-                    color: Color(0xFF027DFD),
-                    size: 42,
-                  ),
+                  child: const Icon(Icons.school, color: navy, size: 34),
                 ),
                 const SizedBox(width: 14),
-                const Expanded(
+                Expanded(
                   child: Text(
-                    'Flutter\nDevelopment',
-                    style: TextStyle(
+                    subject,
+                    style: const TextStyle(
                       color: navy,
-                      fontSize: 24,
+                      fontSize: 26,
                       fontWeight: FontWeight.w800,
-                      height: 1.15,
                     ),
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 14),
             Wrap(
               spacing: 8,
               runSpacing: 8,
               children: [
-                _BadgeChip(label: 'Beginner', color: yellow, textColor: navy),
-                const _BadgeChip(
-                  label: '12 Lessons',
-                  color: Color(0xFFE9ECF4),
-                  textColor: navy,
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: yellow,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: const Text(
+                    '10 Quiz Questions',
+                    style: TextStyle(
+                      color: navy,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
                 ),
-                const _BadgeChip(
-                  label: '6h',
-                  color: Color(0xFFE9ECF4),
-                  textColor: navy,
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFE9ECF4),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: const Text(
+                    'Certificate Included',
+                    style: TextStyle(
+                      color: navy,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -91,9 +222,9 @@ class CourseDetailsScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 8),
-            const Text(
-              'Learn to build cross-platform mobile apps using Flutter and Dart. Master widgets, state management, and UI design.',
-              style: TextStyle(
+            Text(
+              about,
+              style: const TextStyle(
                 color: Colors.black87,
                 fontSize: 15,
                 height: 1.45,
@@ -109,7 +240,7 @@ class CourseDetailsScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 10),
-            ...learningPoints.map(
+            ...points.map(
               (item) => Padding(
                 padding: const EdgeInsets.only(bottom: 10),
                 child: Row(
@@ -129,7 +260,7 @@ class CourseDetailsScreen extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 22),
             SizedBox(
               width: double.infinity,
               height: 48,
@@ -143,10 +274,10 @@ class CourseDetailsScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(10),
                   ),
                 ),
-                child: const Text(
-                  'Start Course',
-                  style: TextStyle(
-                    fontSize: 17,
+                child: Text(
+                  'Start $subject Quiz (10 Questions)',
+                  style: const TextStyle(
+                    fontSize: 16,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -158,35 +289,3 @@ class CourseDetailsScreen extends StatelessWidget {
     );
   }
 }
-
-class _BadgeChip extends StatelessWidget {
-  final String label;
-  final Color color;
-  final Color textColor;
-
-  const _BadgeChip({
-    required this.label,
-    required this.color,
-    required this.textColor,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Text(
-        label,
-        style: TextStyle(
-          color: textColor,
-          fontSize: 13,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
-    );
-  }
-}
-
